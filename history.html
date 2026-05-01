@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NeuralIQ — Test History</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-page">
+  <canvas id="neuralCanvas"></canvas>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-ring small"><div class="logo-inner"><span class="logo-symbol">Ψ</span></div></div>
+      <span>Neural<strong>IQ</strong></span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </a>
+      <a href="test.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        Take Test
+      </a>
+      <a href="history.html" class="nav-item active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        History
+      </a>
+      <a href="leaderboard.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="18 20 18 10"/><polyline points="12 20 12 4"/><polyline points="6 20 6 14"/></svg>
+        Leaderboard
+      </a>
+    </nav>
+    <div class="sidebar-user">
+      <div class="user-avatar" id="userAvatar">?</div>
+      <div class="user-info">
+        <span class="user-name" id="userName">Loading...</span>
+        <span class="user-level" id="userLevel">Novice</span>
+      </div>
+      <button class="logout-btn" onclick="logout()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <header class="mobile-header">
+    <button class="hamburger" onclick="toggleSidebar()"><span></span><span></span><span></span></button>
+    <span class="mobile-brand">Neural<strong>IQ</strong></span>
+  </header>
+
+  <main class="main-content">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Test History</h1>
+        <p class="page-subtitle">Your complete cognitive performance record</p>
+      </div>
+      <a href="test.html" class="cta-btn">+ New Test</a>
+    </div>
+
+    <!-- Summary Strip -->
+    <div class="stats-grid" id="histSummary"></div>
+
+    <!-- IQ Progress Chart -->
+    <div class="gauge-card" style="padding:28px">
+      <h3 class="card-title">IQ Score Over Time</h3>
+      <div style="position:relative;height:200px">
+        <canvas id="trendChart"></canvas>
+        <div id="noChartMsg" style="display:none;text-align:center;padding:60px;color:var(--text-muted)">
+          Take at least 2 tests to see your progress chart.
+        </div>
+      </div>
+    </div>
+
+    <!-- Full History Table -->
+    <div class="history-card">
+      <div class="card-header-row">
+        <h3 class="card-title">All Tests</h3>
+        <button class="outline-btn" onclick="clearHistory()" style="font-size:0.8rem;padding:8px 14px">🗑 Clear All</button>
+      </div>
+      <div id="fullHistoryTable"></div>
+    </div>
+  </main>
+
+  <script src="js/canvas.js"></script>
+  <script src="js/history.js"></script>
+</body>
+</html>

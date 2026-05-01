@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NeuralIQ — Dashboard</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-page">
+  <canvas id="neuralCanvas"></canvas>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-ring small">
+        <div class="logo-inner">
+          <span class="logo-symbol">Ψ</span>
+        </div>
+      </div>
+      <span>Neural<strong>IQ</strong></span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </a>
+      <a href="test.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        Take Test
+      </a>
+      <a href="history.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        History
+      </a>
+      <a href="leaderboard.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="18 20 18 10"/><polyline points="12 20 12 4"/><polyline points="6 20 6 14"/></svg>
+        Leaderboard
+      </a>
+    </nav>
+    <div class="sidebar-user" id="sidebarUser">
+      <div class="user-avatar" id="userAvatar">?</div>
+      <div class="user-info">
+        <span class="user-name" id="userName">Loading...</span>
+        <span class="user-level" id="userLevel">Novice</span>
+      </div>
+      <button class="logout-btn" onclick="logout()" title="Logout">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Mobile Header -->
+  <header class="mobile-header">
+    <button class="hamburger" onclick="toggleSidebar()">
+      <span></span><span></span><span></span>
+    </button>
+    <span class="mobile-brand">Neural<strong>IQ</strong></span>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Intelligence Dashboard</h1>
+        <p class="page-subtitle">Track your cognitive performance over time</p>
+      </div>
+      <a href="test.html" class="cta-btn pulse-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Start IQ Test
+      </a>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="stats-grid" id="statsGrid">
+      <div class="stat-card" data-delay="0">
+        <div class="stat-icon brain-icon">🧠</div>
+        <div class="stat-content">
+          <span class="stat-label">Current IQ</span>
+          <div class="stat-value" id="currentIQ">—</div>
+          <span class="stat-change positive" id="iqChange">Take your first test</span>
+        </div>
+        <div class="stat-sparkline"></div>
+      </div>
+      <div class="stat-card" data-delay="100">
+        <div class="stat-icon">🏆</div>
+        <div class="stat-content">
+          <span class="stat-label">Tests Completed</span>
+          <div class="stat-value" id="testsCount">0</div>
+          <span class="stat-change" id="testsChange">All time</span>
+        </div>
+      </div>
+      <div class="stat-card" data-delay="200">
+        <div class="stat-icon">⚡</div>
+        <div class="stat-content">
+          <span class="stat-label">Accuracy Rate</span>
+          <div class="stat-value" id="accuracyRate">—%</div>
+          <span class="stat-change" id="accuracyChange">Avg. correct</span>
+        </div>
+      </div>
+      <div class="stat-card" data-delay="300">
+        <div class="stat-icon">🎯</div>
+        <div class="stat-content">
+          <span class="stat-label">Best Category</span>
+          <div class="stat-value small-val" id="bestCategory">—</div>
+          <span class="stat-change">Your strength</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- IQ Gauge + Categories -->
+    <div class="mid-grid">
+      <div class="gauge-card">
+        <h3 class="card-title">IQ Gauge</h3>
+        <div class="gauge-container">
+          <canvas id="gaugeCanvas" width="300" height="180"></canvas>
+          <div class="gauge-center">
+            <div class="gauge-score" id="gaugeScore">—</div>
+            <div class="gauge-label" id="gaugeLabel">Not tested</div>
+          </div>
+        </div>
+        <div class="iq-scale">
+          <span class="scale-item low">Below 85<br/>Below Average</span>
+          <span class="scale-item avg">85-115<br/>Average</span>
+          <span class="scale-item high">115-130<br/>Superior</span>
+          <span class="scale-item genius">130+<br/>Gifted</span>
+        </div>
+      </div>
+
+      <div class="categories-card">
+        <h3 class="card-title">Category Performance</h3>
+        <div class="categories-list" id="categoriesList">
+          <div class="category-item" data-cat="General Knowledge">
+            <span class="cat-name">General Knowledge</span>
+            <div class="cat-bar"><div class="cat-fill" style="width:0%"></div></div>
+            <span class="cat-score">—</span>
+          </div>
+          <div class="category-item" data-cat="Logical Reasoning">
+            <span class="cat-name">Logical Reasoning</span>
+            <div class="cat-bar"><div class="cat-fill" style="width:0%"></div></div>
+            <span class="cat-score">—</span>
+          </div>
+          <div class="category-item" data-cat="Math & Numbers">
+            <span class="cat-name">Math & Numbers</span>
+            <div class="cat-bar"><div class="cat-fill" style="width:0%"></div></div>
+            <span class="cat-score">—</span>
+          </div>
+          <div class="category-item" data-cat="Spatial Intelligence">
+            <span class="cat-name">Spatial Intelligence</span>
+            <div class="cat-bar"><div class="cat-fill" style="width:0%"></div></div>
+            <span class="cat-score">—</span>
+          </div>
+          <div class="category-item" data-cat="Language & Vocabulary">
+            <span class="cat-name">Language & Vocab</span>
+            <div class="cat-bar"><div class="cat-fill" style="width:0%"></div></div>
+            <span class="cat-score">—</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Test History -->
+    <div class="history-card">
+      <div class="card-header-row">
+        <h3 class="card-title">Recent Test History</h3>
+        <a href="history.html" class="see-all">See all →</a>
+      </div>
+      <div class="history-table" id="historyTable">
+        <div class="empty-state">
+          <div class="empty-icon">🔬</div>
+          <p>No tests taken yet. <a href="test.html">Take your first IQ test</a></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Start Test CTA -->
+    <div class="test-cta-card">
+      <div class="cta-content">
+        <div class="cta-icon-large">🧠</div>
+        <div>
+          <h2>Ready to measure your brilliance?</h2>
+          <p>Our adaptive test covers 5 categories with 25 questions. Takes about 20 minutes.</p>
+        </div>
+      </div>
+      <a href="test.html" class="cta-btn large-cta">
+        Begin IQ Assessment
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </main>
+
+  <script src="js/canvas.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

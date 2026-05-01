@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  neuraliq:
+    build: .
+    container_name: neuraliq-app
+    ports:
+      - "8080:80"        # Access at http://localhost:8080
+    restart: unless-stopped
+    volumes:
+      - .:/usr/share/nginx/html:ro   # Hot reload: changes reflect instantly

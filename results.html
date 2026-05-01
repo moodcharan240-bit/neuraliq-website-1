@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NeuralIQ — Your Results</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="results-page">
+  <canvas id="neuralCanvas"></canvas>
+  <div class="confetti-container" id="confettiContainer"></div>
+
+  <div class="results-wrapper">
+    <!-- Score Hero -->
+    <div class="score-hero">
+      <div class="score-reveal-ring" id="scoreRevealRing">
+        <svg class="score-arc" viewBox="0 0 300 300" id="scoreArcSvg">
+          <defs>
+            <linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" style="stop-color:#00f5d4"/>
+              <stop offset="100%" style="stop-color:#7b2ff7"/>
+            </linearGradient>
+          </defs>
+          <circle cx="150" cy="150" r="130" class="arc-bg"/>
+          <circle cx="150" cy="150" r="130" class="arc-fill" id="arcFill"/>
+        </svg>
+        <div class="score-center-content">
+          <div class="score-label-top">YOUR IQ</div>
+          <div class="iq-score-big" id="iqScoreBig">0</div>
+          <div class="iq-category" id="iqCategory">Calculating...</div>
+        </div>
+      </div>
+
+      <div class="score-meta">
+        <div class="percentile-badge" id="percentileBadge">
+          Top <span id="percentileNum">—</span>%
+        </div>
+        <p class="score-desc" id="scoreDesc">Loading analysis...</p>
+      </div>
+    </div>
+
+    <!-- Breakdown Grid -->
+    <div class="breakdown-section">
+      <h2 class="section-title">Category Breakdown</h2>
+      <div class="breakdown-grid" id="breakdownGrid">
+        <!-- Dynamically populated -->
+      </div>
+    </div>
+
+    <!-- Answer Review -->
+    <div class="review-section">
+      <h2 class="section-title">Question Review</h2>
+      <div class="review-filters">
+        <button class="filter-btn active" onclick="filterReview('all', this)">All</button>
+        <button class="filter-btn" onclick="filterReview('correct', this)">✅ Correct</button>
+        <button class="filter-btn" onclick="filterReview('wrong', this)">❌ Wrong</button>
+        <button class="filter-btn" onclick="filterReview('skipped', this)">⏭ Skipped</button>
+      </div>
+      <div class="review-list" id="reviewList">
+        <!-- Dynamically populated -->
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="result-actions">
+      <button class="submit-btn" onclick="retakeTest()">
+        Retake Test
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.86"/></svg>
+      </button>
+      <a href="dashboard.html" class="outline-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Dashboard
+      </a>
+      <button class="outline-btn" onclick="shareResult()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        Share
+      </button>
+    </div>
+
+    <!-- IQ Scale Reference -->
+    <div class="iq-reference">
+      <h3>IQ Score Distribution</h3>
+      <div class="iq-scale-bar">
+        <div class="scale-segment" style="background: #ff4444; flex:1">
+          <span>&lt;70</span><small>Low</small>
+        </div>
+        <div class="scale-segment" style="background: #ff8c00; flex:1.5">
+          <span>70–85</span><small>Below Avg</small>
+        </div>
+        <div class="scale-segment" style="background: #ffd700; flex:2">
+          <span>85–115</span><small>Average</small>
+        </div>
+        <div class="scale-segment" style="background: #00c896; flex:1.5">
+          <span>115–130</span><small>Above Avg</small>
+        </div>
+        <div class="scale-segment" style="background: #7b2ff7; flex:1">
+          <span>130+</span><small>Gifted</small>
+        </div>
+      </div>
+      <div class="your-position" id="yourPosition"></div>
+    </div>
+  </div>
+
+  <script src="js/canvas.js"></script>
+  <script src="js/results.js"></script>
+</body>
+</html>

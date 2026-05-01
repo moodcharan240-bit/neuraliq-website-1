@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NeuralIQ — IQ Test</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="test-page">
+  <canvas id="neuralCanvas"></canvas>
+
+  <!-- Pre-test Screen -->
+  <div class="screen active" id="introScreen">
+    <div class="intro-container">
+      <div class="intro-logo">
+        <div class="logo-ring large-ring">
+          <div class="logo-inner">
+            <span class="logo-symbol">Ψ</span>
+          </div>
+        </div>
+      </div>
+      <h1 class="intro-title">IQ Assessment</h1>
+      <p class="intro-desc">A scientifically designed test measuring 5 cognitive domains. Answer honestly and at your best pace.</p>
+
+      <div class="test-info-grid">
+        <div class="info-box">
+          <span class="info-icon">📊</span>
+          <span class="info-label">25 Questions</span>
+        </div>
+        <div class="info-box">
+          <span class="info-icon">⏱️</span>
+          <span class="info-label">20 Minutes</span>
+        </div>
+        <div class="info-box">
+          <span class="info-icon">🎯</span>
+          <span class="info-label">5 Categories</span>
+        </div>
+        <div class="info-box">
+          <span class="info-icon">📈</span>
+          <span class="info-label">IQ Certified</span>
+        </div>
+      </div>
+
+      <div class="categories-preview">
+        <span class="cat-tag">🌍 General Knowledge</span>
+        <span class="cat-tag">🔢 Math & Numbers</span>
+        <span class="cat-tag">🧩 Logical Reasoning</span>
+        <span class="cat-tag">🔷 Spatial Intelligence</span>
+        <span class="cat-tag">📚 Language & Vocab</span>
+      </div>
+
+      <div class="test-rules">
+        <h3>Rules</h3>
+        <ul>
+          <li>Each question has a time limit shown in the progress bar</li>
+          <li>You cannot go back to previous questions</li>
+          <li>Unanswered questions count as wrong</li>
+          <li>Stay focused in a quiet environment</li>
+        </ul>
+      </div>
+
+      <button class="submit-btn large-start-btn" onclick="startTest()">
+        <span>Begin Test Now</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+      <a href="dashboard.html" class="back-link">← Back to Dashboard</a>
+    </div>
+  </div>
+
+  <!-- Test Screen -->
+  <div class="screen" id="testScreen">
+    <!-- Top Bar -->
+    <div class="test-topbar">
+      <div class="test-brand">Neural<strong>IQ</strong></div>
+      <div class="test-progress-wrap">
+        <div class="progress-info">
+          <span id="questionCounter">Q 1 / 25</span>
+          <span id="categoryLabel" class="cat-badge">General Knowledge</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill" style="width:0%"></div>
+          <div class="progress-dots" id="progressDots"></div>
+        </div>
+      </div>
+      <div class="test-timer">
+        <div class="timer-ring-wrap">
+          <svg class="timer-ring" viewBox="0 0 60 60">
+            <circle cx="30" cy="30" r="25" class="timer-bg"/>
+            <circle cx="30" cy="30" r="25" class="timer-fill" id="timerCircle"/>
+          </svg>
+          <span class="timer-text" id="timerText">30</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Question Area -->
+    <div class="question-area">
+      <div class="question-card" id="questionCard">
+        <div class="question-meta">
+          <span class="question-number" id="qNum">01</span>
+          <span class="question-type" id="qType">GK</span>
+          <span class="question-difficulty" id="qDiff">Medium</span>
+        </div>
+        <h2 class="question-text" id="questionText">Loading question...</h2>
+
+        <!-- Visual for pattern questions -->
+        <div class="visual-question" id="visualQuestion" style="display:none">
+          <canvas id="patternCanvas" width="400" height="200"></canvas>
+        </div>
+
+        <div class="options-grid" id="optionsGrid">
+          <!-- Dynamically populated -->
+        </div>
+
+        <div class="question-actions">
+          <button class="skip-btn" id="skipBtn" onclick="skipQuestion()">
+            Skip <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="9 18 15 12 9 6"/><polyline points="15 18 21 12 15 6"/></svg>
+          </button>
+          <button class="next-btn" id="nextBtn" onclick="nextQuestion()" disabled>
+            Next Question
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Results Screen is in results.html, redirected via JS -->
+
+  <!-- Quit Confirmation Modal -->
+  <div class="modal-overlay" id="quitModal" style="display:none">
+    <div class="modal-box">
+      <h3>Quit Test?</h3>
+      <p>Your progress will be lost. Are you sure?</p>
+      <div class="modal-btns">
+        <button onclick="closeQuitModal()">Continue Test</button>
+        <button class="danger-btn" onclick="quitTest()">Yes, Quit</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/canvas.js"></script>
+  <script src="js/questions.js"></script>
+  <script src="js/test.js"></script>
+</body>
+</html>
